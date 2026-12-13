@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABES Temporary I-Card</title>
+    <link href="card.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            font-family: 'Arial', 'Helvetica', sans-serif;
+        }
+
+        /* Landscape ID Card Container */
+        .temp-card {
+            width: 540px;
+            height: 340px;
+            background-color: #fbf9f9;
+            border-radius: 10px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #cbd5e1;
+        }
+
+        /* Top Maroon Header Banner */
+        .card-header {
+            background: linear-gradient(to right, #6b3438, #7d4448);
+            color: #ffffff;
+            padding: 10px 18px 8px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-wrap {
+            width: 48px;
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .logo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .header-text {
+            flex: 1;
+        }
+
+        .header-text h1 {
+            font-family: 'Georgia', serif;
+            font-size: 1.65rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            line-height: 1.1;
+        }
+
+        .sub-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-top: 3px;
+            padding-right: 12px;
+        }
+
+        /* Address & Contact Strip */
+        .contact-strip {
+            text-align: center;
+            padding: 4px 12px 2px;
+            color: #5c2a2e;
+            font-weight: 700;
+        }
+
+        .contact-strip .addr {
+            font-size: 0.65rem;
+        }
+
+        .contact-strip .phones {
+            font-size: 0.56rem;
+            margin-top: 1px;
+        }
+
+        /* Main Card Body */
+        .card-body {
+            padding: 4px 20px 12px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Session & Temporary I-Card Row */
+        .top-meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 2px;
+        }
+
+        .session-box {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            padding-left: 18px;
+        }
+
+        .session-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #6b3438;
+        }
+
+        .temp-title {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: #5c2a2e;
+        }
+
+        /* Middle Split: Dotted Form Fields + Photo */
+        .middle-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .form-fields {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field-row {
+            display: flex;
+            align-items: baseline;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #5c2a2e;
+        }
+
+        .field-label {
+            white-space: nowrap;
+            margin-right: 4px;
+        }
+
+        .dotted-line {
+            flex: 1;
+            border-bottom: 2px dotted #5c2a2e;
+            min-height: 16px;
+            padding-left: 6px;
+            position: relative;
+        }
+
+        /* Handwritten Value Styling */
+        .handwritten {
+            font-family: 'Caveat', cursive;
+            font-size: 1.32rem;
+            font-weight: 700;
+            color: #1e293b;
+            letter-spacing: 0.8px;
+            line-height: 0.9;
+            display: inline-block;
+        }
+
+        /* Right Side Photo Frame */
+        .photo-box {
+            width: 112px;
+            height: 132px;
+            border: 1.5px solid #475569;
+            background-color: #e2e8f0;
+            flex-shrink: 0;
+            margin-top: 2px;
+            overflow: hidden;
+        }
+
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Footer Row */
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 6px;
+        }
+
+        .left-footer p {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #5c2a2e;
+        }
+
+        .left-footer .validity-note {
+            font-size: 0.65rem;
+            margin-top: 2px;
+        }
+
+        .right-footer {
+            text-align: center;
+        }
+
+        .auth-sig {
+            font-family: 'Caveat', cursive;
+            font-size: 1.4rem;
+            color: #1e293b;
+            line-height: 0.7;
+            margin-bottom: 2px;
+        }
+
+        .right-footer p {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #5c2a2e;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="temp-card">
+        
+        <!-- Top Maroon Banner -->
+        <div class="card-header">
+            <div class="logo-wrap">
+                <img src="logo.png" alt="ABES Logo">
+            </div>
+            <div class="header-text">
+                <h1>ABES Engineering College</h1>
+                <div class="sub-header">
+                    <span>(Autonomous College)</span>
+                    <span>(College Code - 032)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Address & Contact Line -->
+        <div class="contact-strip">
+            <p class="addr">19th KM Stone, NH-09, Ghaziabad -201009, UP, India.</p>
+            <p class="phones">Ph.: 0120-7135112, 9999889341, Fax: 0120-7135115, Email : info@abes.ac.in, website : www.abes.ac.in</p>
+        </div>
+
+        <!-- Card Body -->
+        <div class="card-body">
+            
+            <!-- Session & Card Type -->
+            <div class="top-meta-row">
+                <div class="session-box">
+                    <span class="session-label">Session</span>
+                    <span class="handwritten"></span>
+                </div>
+                <span class="temp-title">Temporary I-Card</span>
+            </div>
+
+            <!-- Dotted Fields & Student Photo -->
+            <div class="middle-content">
+                <div class="form-fields">
+                    <div class="field-row">
+                        <span class="field-label">Admission Number</span>
+                        <div class="dotted-line">
+                            <span class="handwritten">2026B15310276</span>
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <span class="field-label">Name</span>
+                        <div class="dotted-line">
+                            <span class="handwritten">SWETA SINGH</span>
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <span class="field-label">Father's Name</span>
+                        <div class="dotted-line">
+                            <span class="handwritten">MR:GURU PRATAP SINGH</span>
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <span class="field-label">Course</span>
+                        <div class="dotted-line">
+                            <span class="handwritten"></span>
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <span class="field-label">Day Scholar/Hosteller</span>
+                        <div class="dotted-line">
+                            <span class="handwritten">HOSTELLER</span>
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <span class="field-label">Issuing Date*</span>
+                        <div class="dotted-line" style="max-width: 140px;">
+                            <span class="handwritten"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student Photo -->
+                <div class="photo-box">
+                    <img src="student.jpg" alt="Student Photo">
+                </div>
+            </div>
+
+            <!-- Bottom Signatures & Note -->
+            <div class="card-footer">
+                <div class="left-footer">
+                    <p>Sign. of Verifying Authority</p>
+                    <p class="validity-note">*Valid for max. 3 months from date of issuing</p>
+                </div>
+                <div class="right-footer">
+                    <div class="auth-sig"></div>
+                    <p>Authorised Signatory</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
