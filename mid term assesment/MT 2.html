@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Room Booking</title>
+    <link rel="stylesheet" href="MT 2.css">
+</head>
+
+<body>
+    <main class="booking">
+        <h1>Hotel Room Booking</h1>
+
+        <form>
+            <fieldset>
+                <legend>Guest Details</legend>
+
+                <div class="grid">
+                    <div>
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name"
+                               placeholder="Sweta Singh" required>
+                    </div>
+
+                    <div>
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email"
+                               placeholder="sweta@example.com" required>
+                    </div>
+
+                    <div>
+                        <label for="pin">PIN Code</label>
+                        <input type="text" id="pin" placeholder="274403"
+                               pattern="[0-9]{6}" required>
+                        <small class="error">
+                            PIN code must have 6 digits
+                        </small>
+                    </div>
+
+                    <div>
+                        <label for="guests">Number of Guests</label>
+                        <input type="number" id="guests" placeholder="9"
+                               min="1" max="6" required>
+                        <small class="error">
+                            Choose between 1 and 6 guests
+                        </small>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Stay Details</legend>
+
+                <div class="grid">
+                    <div>
+                        <label for="checkin">Check-in Date</label>
+                        <input type="date" id="checkin"
+                               placeholder="2027-03-10" required>
+                    </div>
+
+                    <div>
+                        <label for="checkout">Check-out Date</label>
+                        <input type="date" id="checkout"
+                               placeholder="2027-03-12" required>
+                    </div>
+
+                    <div class="full-width">
+                        <label for="room">Room Type</label>
+                        <select id="room" required>
+                            <option value="">-- Select a room --</option>
+                            <option value="single">Single Room</option>
+                            <option value="double">Double Room</option>
+                            <option value="deluxe">Deluxe Room</option>
+                            <option value="suite">Suite</option>
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="actions">
+                <button type="submit" class="book">Book Now</button>
+                <button type="reset" class="reset">Reset</button>
+            </div>
+        </form>
+    </main>
+</body>
+</html>
