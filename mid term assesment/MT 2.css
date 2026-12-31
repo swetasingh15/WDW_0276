@@ -98,13 +98,13 @@ button {
     }
 
 .book {
-    background: #aa9fdd;
+    background: #8d81cc;
     color: white;
 }
 
 .reset {
     background: #e5dfd1;
-    color: #443016;
+    color: #514536;
 }
 
 @media (max-width: 550px) {
